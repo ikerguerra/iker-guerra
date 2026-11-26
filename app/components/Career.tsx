@@ -78,7 +78,8 @@ CareerItem.displayName = "CareerItem";
 
 const Career = () => {
   const containerRef = useRef<HTMLDivElement>(null);
-  const timelineRef = useRef<HTMLDivElement>(null);
+  const timelineLineRef = useRef<HTMLDivElement>(null);
+  const dotTrackRef = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
     const isDesktop = window.innerWidth > 1024;
@@ -93,16 +94,23 @@ const Career = () => {
     });
 
     tl.fromTo(
-      timelineRef.current,
-      { height: "10%", opacity: 0 },
-      { height: "100%", opacity: 1, duration: 0.5, ease: "none" },
+      timelineLineRef.current,
+      { scaleY: 0.1, opacity: 0 },
+      { scaleY: 1, opacity: 1, duration: 0.5, ease: "none" },
       0
-    ).fromTo(
-      ".career-dot",
-      { animationIterationCount: "infinite" },
-      { animationIterationCount: "1", delay: 0.3, duration: 0.1 },
-      0
-    );
+    )
+      .fromTo(
+        dotTrackRef.current,
+        { yPercent: -90, opacity: 0 },
+        { yPercent: 0, opacity: 1, duration: 0.5, ease: "none" },
+        0
+      )
+      .fromTo(
+        ".career-dot-glow",
+        { animationIterationCount: "infinite" },
+        { animationIterationCount: "1", delay: 0.3, duration: 0.1 },
+        0
+      );
 
     if (isDesktop) {
       tl.fromTo(
@@ -128,8 +136,13 @@ const Career = () => {
             <br /> experiencia
           </m.h2>
           <div className="career-info">
-            <div className="career-timeline" ref={timelineRef}>
-              <div className="career-dot"></div>
+            <div className="career-timeline">
+              <div className="career-timeline-line" ref={timelineLineRef}></div>
+              <div className="career-dot-track" ref={dotTrackRef}>
+                <div className="career-dot">
+                  <span className="career-dot-glow"></span>
+                </div>
+              </div>
             </div>
             {CAREER_DATA.map((exp, index) => (
               <CareerItem key={`${exp.company}-${index}`} experience={exp} index={index} />

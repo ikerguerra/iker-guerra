@@ -32,7 +32,7 @@ export function setCharTimeline() {
       y: 0,
       yPercent: 0,
       scale: 1,
-      opacity: 1,
+      autoAlpha: 1,
     });
 
     // Timeline maestra continua para CharacterModel (evita solapamientos y saltos entre secciones)
@@ -57,7 +57,7 @@ export function setCharTimeline() {
           y: 0,
           yPercent: 0,
           scale: 1,
-          opacity: 1,
+          autoAlpha: 1,
         },
         {
           x: "-25vw",
@@ -65,7 +65,7 @@ export function setCharTimeline() {
           y: 0,
           yPercent: 0,
           scale: 1,
-          opacity: 1,
+          autoAlpha: 1,
           duration: 1,
           ease: "sine.inOut",
         },
@@ -80,7 +80,7 @@ export function setCharTimeline() {
           y: 0,
           yPercent: 0,
           scale: 1,
-          opacity: 1,
+          autoAlpha: 1,
         },
         {
           x: 0,
@@ -88,7 +88,7 @@ export function setCharTimeline() {
           y: 0,
           yPercent: 0,
           scale: 0.82,
-          opacity: 1,
+          autoAlpha: 1,
           duration: 1,
           ease: "power2.inOut",
           immediateRender: false,
@@ -108,7 +108,7 @@ export function setCharTimeline() {
         },
         1.2
       )
-      // Tramo 3 (200vh -> 300vh): Salida fluida hacia arriba al pasar WhatIDo
+      // Tramo 3 (200vh -> 300vh): Salida fluida hacia arriba y visibility:hidden al pasar WhatIDo
       .fromTo(
         ".character-model",
         {
@@ -117,7 +117,7 @@ export function setCharTimeline() {
           y: 0,
           yPercent: 0,
           scale: 0.82,
-          opacity: 1,
+          autoAlpha: 1,
         },
         {
           x: 0,
@@ -125,7 +125,7 @@ export function setCharTimeline() {
           y: 0,
           yPercent: -100,
           scale: 0.82,
-          opacity: 0,
+          autoAlpha: 0,
           duration: 1,
           ease: "power1.inOut",
           immediateRender: false,
@@ -211,7 +211,7 @@ export function setCharTimeline() {
       y: 0,
       yPercent: 0,
       scale: 1,
-      opacity: 1,
+      autoAlpha: 1,
     });
 
     const tM2 = gsap.timeline({

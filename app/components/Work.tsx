@@ -24,18 +24,19 @@ const Work = () => {
       const rectLeft = workContainer.getBoundingClientRect().left;
       const rect = boxes[0].getBoundingClientRect();
       const parentWidth = boxes[0].parentElement!.getBoundingClientRect().width;
-      let padding: number =
+      const padding: number =
         parseInt(window.getComputedStyle(boxes[0]).padding) / 2;
       return rect.width * boxes.length - (rectLeft + parentWidth) + padding;
     }
 
-    let timeline = gsap.timeline({
+    const timeline = gsap.timeline({
       scrollTrigger: {
         trigger: containerRef.current,
         start: "top top",
         end: () => `+=${getTranslateX()}`, // Recalculate dynamically
         scrub: true,
         pin: true,
+        anticipatePin: 1,
         invalidateOnRefresh: true, // Key to keeping it unbroken on resize/navigation
         id: "work",
       },

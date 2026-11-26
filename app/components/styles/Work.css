@@ -12,7 +12,6 @@
   transition: 0s;
   height: 100vh;
   box-sizing: border-box;
-  will-change: transform;
 }
 
 .work-container {
@@ -30,6 +29,7 @@
   margin-left: -80px;
   padding-right: 120px;
   position: relative;
+  will-change: transform;
 }
 
 .work-box {
@@ -51,13 +51,13 @@
 .work-flex::before,
 .work-flex::after {
   content: "";
-  width: calc(50000vw);
+  width: max(6500px, 400vw);
   height: 1px;
   background-color: #363636;
   position: absolute;
-  left: 50%;
+  left: -100vw;
   top: 0;
-  transform: translateX(-50%);
+  pointer-events: none;
 }
 
 .work-flex::after {
