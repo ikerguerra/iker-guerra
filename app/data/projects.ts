@@ -119,7 +119,13 @@ export const projectsData: Project[] = [
             "Testimonios y casos de éxito",
             "Diseño totalmente usable y adaptativo"
         ],
-        challenges: "Adaptar los estilos base de Bootstrap hacia una apariencia más premium o personalizada (custom css) que no parezca una plantilla genérica estándar."
+        challenges: "Adaptar los estilos base de Bootstrap hacia una apariencia más premium o personalizada (custom css) que no parezca una plantilla genérica estándar.",
+        gallery: [
+            "/images/project-construcciones.webp",
+            "/images/construcciones-mbl-bento.webp",
+            "/images/construcciones-mbl-calculadora.webp",
+            "/images/construcciones-mbl-mobile.webp"
+        ]
     },
     {
         id: 6,
